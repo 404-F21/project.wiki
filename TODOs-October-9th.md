@@ -11,3 +11,5 @@
 - Warren will set up the django project for tonight
 - Heather/Yifan will look into blog templates
 - Kanishk will figure out django database functionality
+- Nathan could potentially look into REST API aspects of the project
+    - maybe the Django REST framework tutorials and such could be a good starting point
