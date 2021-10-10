@@ -8,7 +8,7 @@
 - admin ability to manage Users
 
 ## Delegation
-- [ ] Warren will set up the django project for tonight
+- [x] Warren will set up the django project for tonight
 - [ ] Heather/Yifan will look into blog templates
 - [ ] Kanishk will figure out django database functionality
 - [ ] Nathan could potentially look into REST API aspects of the project
