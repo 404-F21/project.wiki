@@ -2,22 +2,6 @@ Documentation for public APIs on this server.
 
 Deployed base URL: https://cmput404f21t17.herokuapp.com/service/, all APIs need http basic auth.
 
-## Content
-
-* APIs for connection
-  * [Get posts](#1.1)
-  * [Get authors](#1.2)
-  * [Get comments of a post](#1.3)
-  * [Add a like to a post](#1.4)
-  * [Add a comment to a post](#1.5)
-* APIs for internal use
-  * Posts
-  * Authors
-  * Likes
-  * Comments
-  * Nodes
-  * Server Admin
-
 ## APIs for connection
 
 *Note: author below can be foreign.*
