@@ -4,7 +4,9 @@ Deployed base URL: https://cmput404f21t17.herokuapp.com/service/, all APIs need 
 
 *Note: author below can be foreign.*
 
-## <span id='1.1'>1. Get Latest Posts</span>
+## 1. Posts
+
+### 1.1 Get Recent Posts
 
 URL: `connect/public/`
 
@@ -42,7 +44,100 @@ Sample Reponse:
 }
 ```
 
-## <span id='1.2'>2. Get Authors</span>
+### 1.2 Get Posts List of an Author
+
+URL: `author/{AUTHOR_ID}/posts/`
+
+Method: GET
+
+Path Parameters:
+
+* AUTHOR_ID: uuid of an author
+
+Sample Response:
+
+```json
+{
+    "type": "posts",
+    "items": [
+        {
+            "id": "f6261ba6-ef90-40ef-a4a0-b731cd353140",
+            "remoteId": "",
+            "author": {
+                "id": "4e9deafd-29bf-4f18-92d7-954c3322bd53",
+                "url": "https://cmput404f21t17.herokuapp.com/service/author/4e9deafd-29bf-4f18-92d7-954c3322bd53",
+                "host": "https://cmput404f21t17.herokuapp.com/",
+                "displayName": "wstix2",
+                "github": "https://github.com",
+                "profilePic": ""
+            },
+            "title": "It's working...",
+            "source": "https://cmput404f21t17.herokuapp.com/service/post/f6261ba6-ef90-40ef-a4a0-b731cd353140",
+            "origin": "https://cmput404f21t17.herokuapp.com/service/post/f6261ba6-ef90-40ef-a4a0-b731cd353140",
+            "description": "",
+            "content": "# IT'S WORKING!!!! :fireworks::fireworks::fireworks:",
+            "contentType": "text/markdown",
+            "categories": "",
+            "commentCount": 1,
+            "likeCount": 1,
+            "comments": "https://cmput404f21t17.herokuapp.com/service/post/f6261ba6-ef90-40ef-a4a0-b731cd353140/comments/",
+            "visibility": "public",
+            "published": "2021-12-02T23:30:02.472289+00:00",
+            "foreignNodeId": null,
+            "foreignNodeHost": null
+        }
+    ]
+}
+```
+
+### 1.3 Get a specific Post
+
+URL: `author/{AUTHOR_ID}/posts/{POST_ID}`
+
+Method: GET
+
+Path Parameters:
+
+* AUTHOR_ID: uuid of an author
+
+* POST_ID: uuid of a post
+
+Sample Response:
+
+```json
+{
+    "type": "post",
+    "postId": "f6261ba6-ef90-40ef-a4a0-b731cd353140",
+    "author": {
+        "id": "4e9deafd-29bf-4f18-92d7-954c3322bd53",
+        "url": "https://cmput404f21t17.herokuapp.com/service/author/4e9deafd-29bf-4f18-92d7-954c3322bd53",
+        "host": "https://cmput404f21t17.herokuapp.com/",
+        "displayName": "wstix2",
+        "github": "https://github.com",
+        "profilePic": "",
+        "if_foreign": false,
+        "user": 2
+    },
+    "remoteId": "",
+    "title": "It's working...",
+    "source": "https://cmput404f21t17.herokuapp.com/service/post/f6261ba6-ef90-40ef-a4a0-b731cd353140",
+    "origin": "https://cmput404f21t17.herokuapp.com/service/post/f6261ba6-ef90-40ef-a4a0-b731cd353140",
+    "description": "",
+    "content": "# IT'S WORKING!!!! :fireworks::fireworks::fireworks:",
+    "contentType": "text/markdown",
+    "categories": "",
+    "commentCount": 1,
+    "likeCount": 1,
+    "comments": null,
+    "publishedOn": "2021-12-02T23:30:02.472289Z",
+    "visibility": "public",
+    "unlisted": false
+}
+```
+
+## 2. Authors
+
+### 2.1 Get list of all Authors
 
 URL: `connect/public/author/` or `authors/`
 
@@ -66,15 +161,17 @@ Sample Response:
 }
 ```
 
-## <span id='1.3'>3. Get Comments of a Post</span>
+## 3.  Comments
 
 URL: `post/{POST_ID}/comments/`
-
-Method: GET
 
 Path Parameters:
 
 * POST_ID: Id of a post (e.g. `f6261ba6-ef90-40ef-a4a0-b731cd353140`)
+
+### 3.1 Get Comments of a Post
+
+Method: GET
 
 Sample Response:
 
@@ -105,7 +202,38 @@ Response Status Code:
 * 404: No comment for this post
 * 200: Comments
 
-## <span id='1.4'>4. Add a Like to a Post</span>
+### 3.2 Add a Comment to a Post
+
+Method: POST
+
+Sample Request Body:
+
+```json
+{
+    "author": {
+        "type": "Author",
+        "id": "https://project-api-404.herokuapp.com/api/author/20d63709-f5c",
+        "displayName": "Helensss",
+        "host": "https://project-api-404.herokuapp.com/api/",
+        "url": "https://project-api-404.herokuapp.com/api/author/20d63709-f5c",
+        "github": "",
+        "profileImage": ""
+    },
+    "text": "Comment from project!"
+}
+```
+
+Sample Response:
+
+```text
+b3c1b12f-58f4-4dd2-9cb4-467cbf03cd7f
+```
+
+This is id of the new comment.
+
+## 4. Likes
+
+### 4.1 Add a Like to a Post
 
 URL: `post/{POST_ID}/like/`
 
@@ -150,81 +278,23 @@ Sample Response:
 }
 ```
 
-## <span id='1.5'>5. Add a Comment to a Post</span>
+## 5. Followers
 
-URL: `post/{POST_ID}/comments/`
+### 5.1 Get Follower list of an Author
 
-Method: POST
-
-Path Parameters:
-
-* POST_ID:  Id of a post (e.g. `f6261ba6-ef90-40ef-a4a0-b731cd353140`)
-
-Sample Request Body:
-
-```json
-{
-    "author": {
-        "type": "Author",
-        "id": "https://project-api-404.herokuapp.com/api/author/20d63709-f5c",
-        "displayName": "Helensss",
-        "host": "https://project-api-404.herokuapp.com/api/",
-        "url": "https://project-api-404.herokuapp.com/api/author/20d63709-f5c",
-        "github": "",
-        "profileImage": ""
-    },
-    "text": "Comment from project!"
-}
-```
-
-Sample Response:
-
-```text
-b3c1b12f-58f4-4dd2-9cb4-467cbf03cd7f
-```
-
-This is id of the new comment.
-
-## 6.Get Posts of a Author
-
-URL: `author/{AUTHOR_ID}/posts/`
+URL: `author/{AUTHOR_ID}/followers`
 
 Method: GET
 
 Path Parameters:
 
-* AUTHOR_ID: Id of a author (e.g. `0fbc1b88-2d7c-44a4-83b9-ef5b1198f692`)
+* AUTHOR_ID: uuid of an author
 
 Sample Response:
 
 ```json
 {
-    "type": "posts",
-    "items": [
-        {
-            "id": "b7e8333a-c47e-4777-aaef-0b6333f3d471",
-            "remoteId": "",
-            "author": {
-                "id": "0fbc1b88-2d7c-44a4-83b9-ef5b1198f692",
-                "url": "https://cmput404f21t17.herokuapp.com/service/author/0fbc1b88-2d7c-44a4-83b9-ef5b1198f692",
-                "host": "https://cmput404f21t17.herokuapp.com/",
-                "displayName": "hxj",
-                "github": "https://github.com/xingjiehe"
-            },
-            "title": "Test17",
-            "source": "http://localhost:8000/service/post/b7e8333a-c47e-4777-aaef-0b6333f3d471",
-            "origin": "http://localhost:8000/service/post/b7e8333a-c47e-4777-aaef-0b6333f3d471",
-            "description": "",
-            "content": "171717😁",
-            "contentType": "text/markdown",
-            "categories": "",
-            "commentCount": 7,
-            "likeCount": 4,
-            "comments": "https://cmput404f21t17.herokuapp.com/service/post/b7e8333a-c47e-4777-aaef-0b6333f3d471/comments/",
-            "published": "2021-12-03T21:33:32.694110+00:00",
-            "foreignNodeId": null,
-            "foreignNodeHost": null
-        }
-    ]
+    "type": "followers",
+    "data": []
 }
 ```
