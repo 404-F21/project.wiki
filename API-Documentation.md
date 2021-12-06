@@ -6,7 +6,7 @@ Deployed base URL: https://cmput404f21t17.herokuapp.com/service/, all APIs need 
 
 *Note: author below can be foreign.*
 
-### <span id='1.1'>1.Get Posts</span>
+### <span id='1.1'>1. Get Posts</span>
 
 URL: `connect/public/`
 
@@ -44,7 +44,7 @@ Sample Reponse:
 }
 ```
 
-### <span id='1.2'>2.Get Authors</span>
+### <span id='1.2'>2. Get Authors</span>
 
 URL: `connect/public/author/`
 
@@ -68,7 +68,7 @@ Sample Response:
 }
 ```
 
-### <span id='1.3'>3.Get Comments of a Post</span>
+### <span id='1.3'>3. Get Comments of a Post</span>
 
 URL: `post/{POST_ID}/comments/`
 
@@ -107,7 +107,7 @@ Response Status Code:
 * 404: No comment for this post
 * 200: Comments
 
-### <span id='1.4'>4.Add a Like to a Post</span>
+### <span id='1.4'>4. Add a Like to a Post</span>
 
 URL: `post/{POST_ID}/like/`
 
@@ -135,7 +135,7 @@ Sample Request Body:
 
 Sample Response:
 
-1.Success
+1. Success
 
 ```json
 {
@@ -144,7 +144,7 @@ Sample Response:
 }
 ```
 
-2.Already liked
+2. Already liked
 
 ```json
 {
@@ -152,7 +152,7 @@ Sample Response:
 }
 ```
 
-### <span id='1.5'>5.Add a Comment to a Post</span>
+### <span id='1.5'>5. Add a Comment to a Post</span>
 
 URL: `post/{POST_ID}/comments/`
 
